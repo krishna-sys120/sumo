@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD6E7" />
+      <stop offset="1" stop-color="#DCD6FF" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)" />
+  <!-- ponytail behind the head -->
+  <path d="M46 24c8-3 12 3 11 9-1 8-5 14-11 18-3 1-5-2-4-5 2-6 3-11 2-15-.3-3 0-6 2-7Z" fill="#221B25" />
+  <!-- face -->
+  <rect x="16" y="18" width="32" height="30" rx="13" fill="#F3C7A8" />
+  <!-- thick black hair with a full rounded fringe -->
+  <path d="M14 33c0-11 8-18 18-18s18 7 18 18c0 2-.4 4-1.2 5.7-3.8-2.6-9-4.1-15.1-4.1-7 0-13.2 1.8-18.6 5.2C14.4 37.2 14 35.1 14 33z" fill="#221B25" />
+  <!-- burgundy scrunchie -->
+  <g transform="rotate(-35 47 25)">
+    <ellipse cx="47" cy="25" rx="7.2" ry="5.2" fill="#6C1729" />
+    <circle cx="42.4" cy="23" r="2.5" fill="#93263D" />
+    <circle cx="46" cy="21.6" r="2.5" fill="#93263D" />
+    <circle cx="50.6" cy="23.6" r="2.5" fill="#93263D" />
+    <circle cx="50.2" cy="27.8" r="2.5" fill="#93263D" />
+    <circle cx="45" cy="28.6" r="2.5" fill="#93263D" />
+    <ellipse cx="47" cy="25" rx="2.5" ry="1.9" fill="#1E1922" />
+  </g>
+  <!-- rounded spectacles -->
+  <rect x="18.6" y="28.5" width="12.4" height="10.4" rx="4.2" fill="none" stroke="#49364F" stroke-width="2.2" />
+  <rect x="33" y="28.5" width="12.4" height="10.4" rx="4.2" fill="none" stroke="#49364F" stroke-width="2.2" />
+  <path d="M31 33.4h2" stroke="#49364F" stroke-width="2.2" stroke-linecap="round" />
+  <circle cx="24.8" cy="33.6" r="2" fill="#49364F" />
+  <circle cx="39.2" cy="33.6" r="2" fill="#49364F" />
+  <path d="M28 42q4 3 8 0" stroke="#49364F" stroke-width="2.2" fill="none" stroke-linecap="round" />
+</svg>
