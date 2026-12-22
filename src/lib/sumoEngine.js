@@ -8,6 +8,8 @@
  * never live in frontend code.
  */
 
+import { SUMO } from './character'
+
 const one = (list) => list[Math.floor(Math.random() * list.length)]
 
 const CRISIS_PATTERNS = [
@@ -272,7 +274,7 @@ const INTENTS = [
     test: (t) => /who are you|are you (a )?(real|ai|bot|human)|are you chatgpt|what are you/.test(t),
     build: () =>
       reply(
-        "I'm Sumo — a hand-drawn little person who lives in this app. And I want to be honest with you: right now I'm running on a locally written set of responses, not a live AI model. So I can be warm and useful, but I'm not a therapist and I won't always understand everything.\n\nThe app is built so a real AI can be connected later through a safe backend. Until then, you get the handmade version of me. Which is honestly the more sincere one.",
+        "I'm " + SUMO.name + " — a hand-drawn little person who lives in this app. And I want to be honest with you: right now I'm running on a locally written set of responses, not a live AI model. So I can be warm and useful, but I'm not a therapist and I won't always understand everything.\n\nThe app is built so a real AI can be connected later through a safe backend. Until then, you get the handmade version of me. Which is honestly the more sincere one.",
         { expression: 'happy', chips: ['I like the handmade version', 'What can you help with?', 'Okay, back to me'] },
       ),
   },
@@ -370,6 +372,6 @@ export function generateReply(input = '', context = {}) {
 export const OPENING_MESSAGE = {
   id: 'opening',
   expression: 'comforting',
-  text: "Hi. I'm Sumo. I already like you, for the record.\n\nThere's no right way to do this. You can tell me something small, something huge, or nothing at all. I'm not a therapist — I'm just the friend who sits with you on the kitchen floor at 1am.",
+  text: "Hi. I'm " + SUMO.name + ". I already like you, for the record.\n\nThere's no right way to do this. You can tell me something small, something huge, or nothing at all. I'm not a therapist — I'm just the friend who sits with you on the kitchen floor at 1am.",
   chips: ["I don't know what to say", 'Today was a lot', 'Can you distract me?', 'I just want someone to listen'],
 }

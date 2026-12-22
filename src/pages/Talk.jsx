@@ -7,6 +7,7 @@ import FloatingDecor from '../components/decor/FloatingDecor'
 import { KEYS, read } from '../lib/storage'
 import { moodById } from '../lib/content'
 import { SafetyStrip } from '../components/safety/SafetyNote'
+import { SUMO } from '../lib/character'
 
 export default function Talk() {
   const checkin = useMemo(() => read(KEYS.checkin, null), [])
@@ -15,14 +16,14 @@ export default function Talk() {
   return (
     <div className="relative overflow-hidden">
       <FloatingDecor variant="page" />
-      <h1 className="sr-only">Talk to Sumo</h1>
+      <h1 className="sr-only">Talk to {SUMO.name}</h1>
       <div className="mx-auto flex h-[calc(100dvh_-_74px)] w-full max-w-6xl gap-5 px-3 pb-[80px] pt-4 sm:px-6 md:pb-4">
         {/* Sumo side panel */}
         <aside className="hidden w-[290px] shrink-0 flex-col gap-3 lg:flex">
           <div className="relative overflow-hidden rounded-4xl border border-white/70 bg-gradient-to-b from-pink/45 via-lavender/35 to-white/40 p-5 text-center shadow-soft backdrop-blur-xl dark:border-white/10 dark:from-[#4A2F44]/60 dark:via-[#3B3159]/45 dark:to-white/[0.03]">
             <span className="absolute right-4 top-4 h-2 w-2 animate-twinkle rounded-full bg-white/80" />
             <div className="mx-auto w-full max-w-[200px]">
-              <Sumo expression="comforting" size={200} floating wave className="h-auto w-full" />
+              <Sumo expression="comforting" size={200} floating className="h-auto w-full" />
             </div>
             <p className="font-hand text-2xl leading-tight text-ink/65 dark:text-white/70">
               no advice unless you ask.

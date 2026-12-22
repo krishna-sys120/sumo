@@ -20,21 +20,13 @@ import Pill from '../components/ui/Pill'
 import Card from '../components/ui/Card'
 import SectionHeading from '../components/ui/SectionHeading'
 import GlassNote from '../components/ui/Badge'
-
-const EXPRESSION_LABELS = [
-  { id: 'happy', label: 'Happy' },
-  { id: 'concerned', label: 'Concerned' },
-  { id: 'sleepy', label: 'Sleepy' },
-  { id: 'excited', label: 'Excited' },
-  { id: 'comforting', label: 'Comforting' },
-  { id: 'thinking', label: 'Thinking' },
-]
+import { EXPRESSIONS, SUMO } from '../lib/character'
 
 const ROOMS = [
   {
     to: '/talk',
     icon: MessageCircleHeart,
-    title: 'Talk to Sumo',
+    title: `Talk to ${SUMO.name}`,
     text: 'A best friend who never gets tired of your voice. No fixing, no judging.',
     tint: 'from-pink/80 to-lavender/50',
     tag: 'the couch',
@@ -42,7 +34,7 @@ const ROOMS = [
   {
     to: '/calm',
     icon: Wind,
-    title: "Sumo's Calm Corner",
+    title: `${SUMO.name}'s Calm Corner`,
     text: 'Breathing bubble, grounding game, comfort cards, doodles and a quiet room.',
     tint: 'from-lavender/80 to-peach/40',
     tag: 'the soft room',
@@ -174,7 +166,7 @@ export default function Home() {
               className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start"
             >
               <Button to="/check-in" size="lg" icon={Heart}>
-                I need a little Sumo time
+                I need a little {SUMO.name} time
               </Button>
               <Button to="/calm" size="lg" variant="soft" iconRight={ArrowRight}>
                 I&apos;m just exploring
@@ -200,7 +192,7 @@ export default function Home() {
           </div>
 
           {/* Right: Sumo */}
-          <div className="relative mx-auto mt-2 w-full max-w-[27rem] lg:mt-0">
+          <div className="relative mx-auto mt-2 w-full min-w-0 max-w-[27rem] lg:mt-0">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -208,17 +200,15 @@ export default function Home() {
               className="relative"
             >
               {/* halo */}
-              <div className="absolute inset-x-2 top-4 bottom-8 rounded-[46%] bg-gradient-to-br from-pink/70 via-lavender/60 to-peach/50 blur-[2px] dark:from-[#5B3A5E]/60 dark:via-[#423A68]/60 dark:to-[#5A3A3A]/40" />
-              <div className="absolute inset-x-8 top-10 bottom-14 rounded-[46%] border border-white/60 dark:border-white/10" />
-              <span className="absolute left-6 top-10 h-2.5 w-2.5 rounded-full bg-white/80 dark:bg-white/40" />
-              <span className="absolute right-10 top-24 h-2 w-2 rounded-full bg-white/70 dark:bg-white/30" />
+              <div className="absolute -inset-3 rounded-[2.75rem] bg-gradient-to-br from-pink/60 via-lavender/50 to-peach/40 blur-2xl dark:from-[#5B3A5E]/55 dark:via-[#423A68]/55 dark:to-[#5A3A3A]/35" />
+              <span className="absolute -left-2 top-8 z-10 h-2.5 w-2.5 rounded-full bg-white/80 dark:bg-white/40" />
+              <span className="absolute -right-3 top-28 z-10 h-2 w-2 rounded-full bg-white/70 dark:bg-white/30" />
               <motion.div style={reduceMotion ? undefined : { x: driftX, y: driftY }} className="relative">
                 <Sumo
                   expression={expression}
-                  wave
                   className="h-auto w-full drop-shadow-[0_30px_40px_rgba(120,80,110,0.18)]"
                   size={432}
-                  title={`Sumo looking ${expression}`}
+                  title={`${SUMO.name} looking ${expression}`}
                 />
               </motion.div>
 
@@ -265,9 +255,13 @@ export default function Home() {
               transition={{ delay: 1 }}
               className="relative z-20 mt-4 flex flex-col items-center gap-2"
             >
-              <p className="font-hand text-lg text-ink/50 dark:text-white/50">pick Sumo&apos;s face</p>
-              <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Preview Sumo's expressions">
-                {EXPRESSION_LABELS.map((item) => {
+              <p className="font-hand text-lg text-ink/50 dark:text-white/50">{`pick ${SUMO.name}'s face`}</p>
+              <div
+                className="flex flex-wrap items-center justify-center gap-1.5"
+                role="group"
+                aria-label={`Preview ${SUMO.name}'s expressions`}
+              >
+                {EXPRESSIONS.map((item) => {
                   const active = expression === item.id
                   return (
                     <button
@@ -402,7 +396,7 @@ export default function Home() {
               Start a gentle check-in
             </Button>
             <Button to="/talk" size="lg" variant="soft" iconRight={ArrowRight}>
-              Or just say hi to Sumo
+              Or just say hi to {SUMO.name}
             </Button>
           </div>
         </div>

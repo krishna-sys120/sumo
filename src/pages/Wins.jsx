@@ -97,7 +97,6 @@ export default function Wins() {
               expression={celebrate ? 'excited' : 'happy'}
               size={150}
               floating
-              wave={celebrate}
               className="sm:w-[176px] sm:max-w-none"
             />
           </div>

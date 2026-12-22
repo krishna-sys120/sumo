@@ -205,18 +205,72 @@
 }
 
 /* Mascot micro-movements */
-.sumo-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
+@keyframes sumo-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.012);
+  }
 }
-.sumo-blink {
-  animation: blink 6.5s ease-in-out infinite;
+
+.sumo-breathe {
+  transform-origin: 50% 30%;
+  animation: sumo-breathe 7s ease-in-out infinite;
 }
-.sumo-wave-arm {
-  transform-box: view-box;
-  transform-origin: 112px 296px;
-  animation: wave 2.6s ease-in-out infinite;
+
+/* Slow head sway, like she is sitting with you and listening. */
+@keyframes sumo-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.55deg);
+  }
+  28% {
+    transform: translate3d(2px, 1px, 0) rotate(0.12deg);
+  }
+  55% {
+    transform: translate3d(0, 2px, 0) rotate(0.55deg);
+  }
+  80% {
+    transform: translate3d(-2px, 1px, 0) rotate(0.1deg);
+  }
 }
+
+.sumo-sway {
+  transform-origin: 50% 60%;
+  animation: sumo-sway 11s ease-in-out infinite;
+}
+
+/* A natural blink: the closed-eye frame shows for about 80ms, twice a cycle. */
+@keyframes sumo-blink-soft {
+  0%,
+  3.6% {
+    opacity: 0;
+  }
+  3.9%,
+  5.2% {
+    opacity: 1;
+  }
+  5.5%,
+  61.6% {
+    opacity: 0;
+  }
+  61.9%,
+  63.2% {
+    opacity: 1;
+  }
+  63.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.sumo-blink-soft {
+  animation: sumo-blink-soft 6s ease-in-out infinite;
+  animation-delay: 0.9s;
+}
+
 .sumo-float {
   animation: floaty 7s ease-in-out infinite;
 }

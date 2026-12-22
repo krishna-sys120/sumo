@@ -18,12 +18,13 @@ import Sumo, { SumoAvatar } from '../mascot/Sumo'
 import SumoWhisper from '../mascot/SumoWhisper'
 import FloatingDecor from '../decor/FloatingDecor'
 import SafetyModal, { SafetyStrip } from '../safety/SafetyNote'
+import { SUMO } from '../../lib/character'
 import { useTheme } from '../../context/ThemeContext'
 import { useSound } from '../../context/SoundContext'
 
 export const NAV_ITEMS = [
   { to: '/', label: 'Home', short: 'Home', icon: Home, end: true },
-  { to: '/talk', label: 'Talk to Sumo', short: 'Sumo', icon: MessageCircleHeart },
+  { to: '/talk', label: `Talk to ${SUMO.name}`, short: SUMO.name, icon: MessageCircleHeart },
   { to: '/calm', label: 'Calm Corner', short: 'Calm', icon: Wind },
   { to: '/diary', label: 'My Diary', short: 'Diary', icon: BookHeart },
   { to: '/wins', label: 'Little Wins', short: 'Wins', icon: Sparkles },
@@ -72,17 +73,17 @@ function SoundToggle() {
 
 function Brand() {
   return (
-    <Link to="/" className="group flex items-center gap-2.5" aria-label="SUMO home">
+    <Link to="/" className="group flex items-center gap-2.5" aria-label={`${SUMO.appName} home`}>
       <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
         <SumoAvatar expression="happy" size={44} />
       </span>
       <span className="leading-none">
         <span className="block font-display text-[26px] font-extrabold tracking-tight text-ink dark:text-white">
-          sumo
+          {SUMO.appName.toLowerCase()}
           <span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-[#FF9DC0] align-super" />
         </span>
         <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.18em] text-ink/40 dark:text-white/40">
-          feelings, together
+          {SUMO.tagline}
         </span>
       </span>
     </Link>
@@ -165,7 +166,7 @@ export default function AppShell({ children }) {
               className="hidden items-center gap-1.5 rounded-full border border-white/80 bg-gradient-to-br from-pink to-lavender px-4 py-2.5 font-display text-[13px] font-bold text-plum shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift sm:flex dark:border-white/20 dark:from-[#8A5F86] dark:to-[#5E4A86] dark:text-white"
             >
               <Heart size={14} strokeWidth={2.6} fill="currentColor" />
-              Talk to Sumo
+              Talk to {SUMO.name}
             </Link>
           </div>
         </div>

@@ -3,6 +3,8 @@
  * Keeping them in one place keeps the experience consistent.
  */
 
+import { SUMO } from './character'
+
 export const moods = [
   {
     id: 'crying',
@@ -108,20 +110,20 @@ export const needPath = {
   listen: {
     title: 'We can just talk.',
     body: "I'll keep my advice in my pocket and listen properly. Say anything, even the messy version.",
-    primary: { label: 'Talk to Sumo', to: '/talk' },
+    primary: { label: `Talk to ${SUMO.name}`, to: '/talk' },
     secondary: { label: 'Open Calm Corner', to: '/calm' },
   },
   comfort: {
     title: 'Comfort, coming up.',
     body: "No toxic positivity here — just warm words, a soft place to land, and a little company.",
-    primary: { label: 'Talk to Sumo', to: '/talk' },
+    primary: { label: `Talk to ${SUMO.name}`, to: '/talk' },
     secondary: { label: 'Pick a comfort card', to: '/calm#comfort' },
   },
   distract: {
     title: "Let's gently distract you.",
     body: 'A doodle, a tiny game, a silly little card. Nothing that asks much of you.',
     primary: { label: 'Distract me, Sumo', to: '/calm#distractions' },
-    secondary: { label: 'Talk to Sumo', to: '/talk' },
+    secondary: { label: `Talk to ${SUMO.name}`, to: '/talk' },
   },
   calm: {
     title: "Let's slow your breathing.",
@@ -132,8 +134,8 @@ export const needPath = {
   advice: {
     title: 'Gentle advice, no lectures.',
     body: "We'll untangle it together, one small honest thought at a time.",
-    primary: { label: 'Talk to Sumo', to: '/talk' },
-    secondary: { label: "Sumo's Calm Corner", to: '/calm' },
+    primary: { label: `Talk to ${SUMO.name}`, to: '/talk' },
+    secondary: { label: `${SUMO.name}'s Calm Corner`, to: '/calm' },
   },
 }
 

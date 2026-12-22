@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUp, Info, LifeBuoy, PhoneCall, RotateCcw, ShieldAlert } from 'lucide-react'
-import { SumoAvatar } from '../mascot/Sumo'
+import Sumo, { SumoAvatar } from '../mascot/Sumo'
 import Modal from '../ui/Modal'
 import Button from '../ui/Button'
 import SafetyModal from '../safety/SafetyNote'
