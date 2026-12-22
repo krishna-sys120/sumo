@@ -50,7 +50,7 @@ No GitHub account is needed to download the app or open the links.
 ## PWA and Android app
 
 - `public/manifest.json` — app name, short name, icons, theme colour and colours. Launches in standalone mode.
-- `public/sw.js` — service worker. Caches the app shell and static files so the installed app opens offline after the first visit.
+- `public/sw.js` — service worker. `scripts/build-sw.mjs` fills in the list of built files at build time, so every page and expression image is cached on the first visit and the app opens offline.
 - `public/icons/` — 192px, 512px, maskable and Apple touch icons, made from Sumo's 3D render.
 - `android/` — a small native Android wrapper around the hosted web app. It builds into `sumo.apk`.
 - `.github/workflows/deploy-pages.yml` — builds the PWA and deploys it to GitHub Pages on every push to `main`.

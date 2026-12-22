@@ -1,11 +1,15 @@
 /**
  * SUMO service worker.
  *
- * Makes the installed app open offline after the first visit. All paths are
- * relative to the worker's folder, so the same file works at the site root
- * (local preview) and under /sumo/ (GitHub Pages).
+ * Makes the installed app open offline after the first visit, including every
+ * page (Home, Talk, Calm, Diary, Wins and Download). All paths are relative to
+ * the worker's folder, so the same file works at the site root (local preview)
+ * and under /sumo/ (GitHub Pages).
+ *
+ * `scripts/build-sw.mjs` fills in the version and the list of built files at
+ * build time, so every page and expression image is saved on first load.
  */
-const VERSION = 'sumo-v1'
+const VERSION = '__SUMO_VERSION__'
 
 const PRECACHE = [
   './',
@@ -16,6 +20,7 @@ const PRECACHE = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
+  /* __SUMO_PRECACHE__ */
 ]
 
 self.addEventListener('install', (event) => {
