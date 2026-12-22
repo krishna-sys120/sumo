@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   BookHeart,
+  Download,
   Heart,
   Home,
   LifeBuoy,
@@ -205,6 +206,15 @@ export default function AppShell({ children }) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    to="/download"
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-ink/60 transition hover:text-ink dark:text-white/60 dark:hover:text-white"
+                  >
+                    <Download size={13} />
+                    Get the app
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>

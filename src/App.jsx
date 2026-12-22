@@ -13,6 +13,7 @@ const Talk = lazy(() => import('./pages/Talk'))
 const Calm = lazy(() => import('./pages/Calm'))
 const Diary = lazy(() => import('./pages/Diary'))
 const Wins = lazy(() => import('./pages/Wins'))
+const Download = lazy(() => import('./pages/Download'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const pageTransition = {
@@ -40,6 +41,7 @@ export default function App() {
                     <Route path="/calm" element={<Calm />} />
                     <Route path="/diary" element={<Diary />} />
                     <Route path="/wins" element={<Wins />} />
+                    <Route path="/download" element={<Download />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Suspense>

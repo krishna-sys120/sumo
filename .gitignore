@@ -9,3 +9,12 @@ dist-ssr
 
 # Freebuff workspace metadata
 .freebuff/
+
+# Android build output
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+*.apk
+*.keystore
+*.jks
